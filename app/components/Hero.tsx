@@ -86,23 +86,21 @@ export default function Hero() {
           .from(".hero-orbit", { scale: 0.6, opacity: 0, duration: 1.6, stagger: 0.15, ease: "expo.out" }, 0.4)
           .fromTo(
             ".hero-portrait",
-            { clipPath: "inset(100% 0% 0% 0% round 130px 130px 14px 14px)", y: 60 },
-            { clipPath: "inset(0% 0% 0% 0% round 130px 130px 14px 14px)", y: 0, duration: 1.4, ease: "expo.out" },
+            { clipPath: "inset(100% 0% 0% 0% round 165px 165px 24px 24px)", y: 60 },
+            { clipPath: "inset(0% 0% 0% 0% round 165px 165px 24px 24px)", y: 0, duration: 1.4, ease: "expo.out" },
             0.5,
           )
           .from(".hero-portrait-img", { scale: 1.35, duration: 1.8, ease: "expo.out" }, 0.5)
-          .from(".hero-portrait-text", { y: 16, opacity: 0, duration: 0.7, stagger: 0.1 }, 1.1)
+          .from(".hero-portrait-text", { y: 16, opacity: 0, duration: 0.7 }, 1.1)
           .from(".hero-float", { scale: 0.6, opacity: 0, duration: 0.9, stagger: 0.18, ease: "back.out(1.8)" }, 1.3)
-          .from(".hero-side-label", { opacity: 0, duration: 1, stagger: 0.15, ease: "power1.out" }, 1.5)
           .from(".hero-strip", { y: 30, opacity: 0, duration: 1 }, 1.4);
 
         // ── Ambient loops ──────────────────────────────────────
         gsap.to(".hero-orbit-a", { rotate: 360, duration: 40, repeat: -1, ease: "none" });
-        gsap.to(".hero-orbit-b", { rotate: -360, duration: 60, repeat: -1, ease: "none" });
         gsap.to(".hero-orb-one", { x: 40, y: -30, duration: 9, repeat: -1, yoyo: true, ease: "sine.inOut" });
         gsap.to(".hero-orb-two", { x: -50, y: 40, duration: 11, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        gsap.to(".hero-bob-a", { y: -12, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        gsap.to(".hero-bob-b", { y: 10, duration: 3.6, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.6 });
+        gsap.to(".hero-bob-a", { y: -8, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".hero-bob-b", { y: 8, duration: 3.6, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.6 });
         gsap.to(".hero-bar", {
           scaleY: 0.35,
           duration: 0.8,
@@ -256,80 +254,69 @@ export default function Hero() {
 
         {/* Visual */}
         <div className="mx-auto flex w-full max-w-[460px] flex-col lg:mr-0 lg:max-w-[500px]">
-        <div className="hero-visual relative h-[540px] w-full max-w-none sm:h-[580px]">
-          <span className="hero-side-label absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.2em] text-[#a0bad5]/70">
-            Less to juggle. More room to focus.
-          </span>
-
-          {/* Orbits */}
-          <div data-depth="12" className="absolute inset-0 grid place-items-center">
-            <div className="hero-orbit hero-orbit-a relative size-[420px] rounded-full border border-dashed border-blue/20 sm:size-[460px]">
-              <span className="absolute left-1/2 top-0 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue shadow-[0_0_20px_#79b2ff]" />
-            </div>
-          </div>
-          <div data-depth="20" className="absolute inset-0 grid place-items-center">
-            <div className="hero-orbit hero-orbit-b relative size-[330px] rounded-full border border-blue/10 sm:size-[360px]">
-              <span className="absolute bottom-[14%] right-[6%] size-1.5 rounded-full bg-[#95c4ff]" />
+        <div className="hero-visual relative h-[540px] w-full sm:h-[580px]">
+          {/* Single slow orbit ring behind the portrait */}
+          <div data-depth="12" aria-hidden className="absolute inset-0 grid place-items-center">
+            <div className="hero-orbit hero-orbit-a relative size-[440px] rounded-full border border-dashed border-blue/15 sm:size-[480px]">
+              <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue shadow-[0_0_16px_#79b2ff]" />
             </div>
           </div>
 
           {/* Portrait */}
-          <div data-depth="-14" className="absolute inset-0 grid place-items-center">
-            <figure className="hero-portrait w-[270px] overflow-hidden rounded-[130px_130px_14px_14px] border border-[#6b91b650] bg-[#12273f] pt-9 shadow-[0_30px_100px_#0006] sm:w-[300px]">
-              <div className="hero-portrait-text flex items-center justify-between px-8 pb-4 pt-3 text-sm text-[#a4c8ed]">
-                <span>Hi, I’m Ralph.</span>
-                <Arrow className="size-3.5" />
-              </div>
-              <div className="overflow-hidden">
+          <div data-depth="-12" className="absolute inset-0 grid place-items-center">
+            <figure className="hero-portrait w-[290px] rounded-[150px_150px_24px_24px] border border-white/10 bg-[#0f2340]/90 p-2 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:w-[320px] sm:rounded-[165px_165px_24px_24px]">
+              <div className="overflow-hidden rounded-[142px_142px_18px_18px] sm:rounded-[157px_157px_18px_18px]">
                 <Image
                   src="/images/ralph-professional.webp"
                   alt="Ralph Gumatay in a navy polo with a laptop"
                   width={976}
                   height={1075}
                   priority
-                  sizes="300px"
-                  className="hero-portrait-img h-[280px] w-full object-cover object-[center_30%] sm:h-[310px]"
+                  sizes="320px"
+                  className="hero-portrait-img h-[330px] w-full object-cover object-[center_25%] sm:h-[370px]"
                 />
               </div>
-              <figcaption className="hero-portrait-text bg-[#10243b] px-6 py-5">
-                <strong className="block text-[15px] font-semibold">Your extra pair of hands.</strong>
-                <span className="mt-1 block text-[11px] text-[#a9bacc]">Detail-minded. Adaptable. On your team.</span>
+              <figcaption className="hero-portrait-text flex items-center justify-between gap-3 px-4 pb-2.5 pt-4">
+                <span>
+                  <strong className="block text-[15px] font-semibold tracking-[-0.01em]">Your extra pair of hands.</strong>
+                  <span className="mt-0.5 block text-[12px] text-[#a9bacc]">Detail-minded · Adaptable · On your team</span>
+                </span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue text-navy">
+                  <Arrow className="size-3.5" />
+                </span>
               </figcaption>
             </figure>
           </div>
 
-          {/* Floating card: tasks */}
-          <div data-depth="-34" className="absolute left-0 top-[52%] sm:-left-6">
-            <div className="hero-float hero-bob-a flex items-center gap-3 rounded-xl border border-white/10 bg-[#10243b]/85 p-3.5 pr-5 shadow-[0_20px_60px_-15px_#000a] backdrop-blur-md">
-              <span className="grid size-9 place-items-center rounded-lg bg-blue text-sm font-bold text-navy">✓</span>
-              <div>
-                <strong className="block text-[13px] font-semibold">Every detail, accounted for.</strong>
-                <span className="block text-[11px] text-[#a9bacc]">Clear trackers. Agreed priorities.</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating card: backend */}
-          <div data-depth="-26" className="absolute right-0 top-[67%] sm:-right-8">
-            <div className="hero-float hero-bob-b flex items-center gap-3 rounded-xl border border-white/10 bg-[#10243b]/85 p-3.5 shadow-[0_20px_60px_-15px_#000a] backdrop-blur-md">
-              <div className="flex h-8 items-end gap-[3px]" aria-hidden>
-                {[0.7, 1, 0.55].map((h, i) => (
-                  <i key={i} className="hero-bar block w-1.5 origin-bottom rounded-sm bg-blue" style={{ height: `${h * 100}%` }} />
+          {/* Floating chip: top-right, above the head and beside the arch */}
+          <div data-depth="-26" className="absolute right-0 top-[5%] sm:-right-4">
+            <div className="hero-float hero-bob-b flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0f2340]/80 py-2.5 pl-2.5 pr-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              <span className="flex size-9 items-end justify-center gap-[3px] rounded-xl bg-white/[0.06] pb-2" aria-hidden>
+                {[0.45, 0.8, 0.6].map((h, i) => (
+                  <i key={i} className="hero-bar block w-1 origin-bottom rounded-sm bg-blue" style={{ height: `${h * 18}px` }} />
                 ))}
-              </div>
-              <div>
+              </span>
+              <span>
                 <strong className="block text-[13px] font-semibold">Keep the backend moving</strong>
-                <span className="block text-[11px] text-[#a9bacc]">Research · Admin · Social media</span>
-              </div>
-              <span className="ml-1 grid size-6 place-items-center rounded-full bg-white/10 text-blue">
-                <Arrow className="size-3" />
+                <span className="block text-[11px] text-[#a9bacc]">Research · Admin · Social</span>
               </span>
             </div>
           </div>
 
-          <span className="hero-side-label absolute right-0 top-[24%] hidden origin-center translate-x-1/2 -translate-y-1/2 rotate-90 whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.2em] text-[#a0bad5]/60 xl:block">
-            Reliable support / Real human connection
-          </span>
+          {/* Floating chip: lower-left, over the shoulder (clear of face and caption) */}
+          <div data-depth="-34" className="absolute left-0 top-[56%] sm:-left-6">
+            <div className="hero-float hero-bob-a flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0f2340]/80 py-2.5 pl-2.5 pr-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              <span className="grid size-9 place-items-center rounded-xl bg-blue text-navy" aria-hidden>
+                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>
+                <strong className="block text-[13px] font-semibold">Every detail, accounted for</strong>
+                <span className="block text-[11px] text-[#a9bacc]">Clear trackers · Agreed priorities</span>
+              </span>
+            </div>
+          </div>
         </div>
 
           {/* Calls to action */}
