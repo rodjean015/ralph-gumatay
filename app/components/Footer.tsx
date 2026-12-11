@@ -303,7 +303,7 @@ export default function Footer() {
         </div>
 
         {/* ── Giant wordmark ── */}
-        <div className="footer-wordmark mx-auto max-w-6xl overflow-hidden px-6">
+        {/* <div className="footer-wordmark mx-auto max-w-6xl overflow-hidden px-6">
           <p
             aria-hidden
             className="flex select-none justify-between font-display text-[clamp(64px,17vw,236px)] font-[750] leading-[0.82] tracking-[-0.06em]"
@@ -316,7 +316,7 @@ export default function Footer() {
               </span>
             ))}
           </p>
-        </div>
+        </div> */}
 
         {/* ── Bottom bar ── */}
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-6 text-[12px] text-[#7f93aa] sm:flex-row">
