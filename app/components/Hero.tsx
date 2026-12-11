@@ -181,10 +181,10 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pb-16 pt-36 lg:min-h-[calc(100svh-120px)] lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_500px] lg:pt-32">
         {/* Copy */}
         <div className="hero-copy">
-          <p className="hero-eyebrow flex items-center text-[11px] font-bold uppercase tracking-[0.15em] text-[#a0bad5]">
+          {/* <p className="hero-eyebrow flex items-center text-[11px] font-bold uppercase tracking-[0.15em] text-[#a0bad5]">
             <span className="mr-2.5 inline-block size-1.5 rounded-full bg-blue" />
             Ralph Gumatay · Virtual Assistant
-          </p>
+          </p> */}
 
           <h1 className="my-8 text-[clamp(46px,6.4vw,92px)] font-[650] leading-[1.02] tracking-[-0.065em]">
             <span className="block overflow-hidden pb-[0.06em]">
